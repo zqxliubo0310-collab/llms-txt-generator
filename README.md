@@ -20,7 +20,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). A useful example is a small static or docs site:
+Open [http://localhost:3000](http://localhost:3000). The page is the generator first, then a short guide: what the two files contain, how they differ from robots.txt and a sitemap, and where to publish them. A useful example is a small static or docs site:
 
 [https://llmstxt.org](https://llmstxt.org)
 

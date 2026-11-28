@@ -59,13 +59,12 @@ function safeHttpUrl(value: string): string | null {
   }
 }
 
-export function Generator({ checkoutUrl }: { checkoutUrl: string | null }) {
+export function Generator() {
   const [url, setUrl] = useState("");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<Success | null>(null);
   const [view, setView] = useState<"short" | "full">("short");
-  const checkout = checkoutUrl ? safeHttpUrl(checkoutUrl) : null;
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -155,7 +154,8 @@ export function Generator({ checkoutUrl }: { checkoutUrl: string | null }) {
             </div>
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-muted-foreground">
-                Public http or https only. The crawl stops at 40 pages.
+                No account. Public http or https only, up to 40 pages. Nothing is published to your
+                site.
               </p>
               <Button
                 type="button"
@@ -261,19 +261,6 @@ export function Generator({ checkoutUrl }: { checkoutUrl: string | null }) {
         </Card>
       ) : null}
 
-      <p className="text-sm leading-6 text-muted-foreground">
-        No payment is required to generate or download. A later one-time Lemon Squeezy unlock,
-        planned around $9.90 and not a monthly subscription, is not connected in this version.
-        {checkout ? (
-          <>
-            {" "}
-            <a href={checkout} className="underline underline-offset-4">
-              Checkout link
-            </a>{" "}
-            (it does not gate the files).
-          </>
-        ) : null}
-      </p>
     </div>
   );
 }
